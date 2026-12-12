@@ -1,7 +1,7 @@
 import os
 
 from conan             import ConanFile
-from conanPackages     import conanPackages
+#from conanPackages     import conanPackages
 from conan.tools.files import copy, load
 from conan.tools.cmake import CMake, cmake_layout
 
@@ -20,19 +20,20 @@ class Conan(ConanFile):
     generators      = "CMakeDeps", "CMakeToolchain"
     author          = "sylsit"
     exports         = "*"
-    requires        = ["gtest/cci.20210126"]
+    requires        = ["gtest/1.18.0", "utils/1.5@ssitkowx/stable"]
     downloadPath    = "/home/sylwester/.conan2/download"
     repoPath        = downloadPath + '/repos'
     packagePath     = downloadPath + '/packages'
     packages        = []
 
     def layout (self):
-        projectPath = os.getcwd ().replace ('/Conan','')
-        cmake_layout (self, src_folder = projectPath, build_folder = projectPath + '/Build')
+        #projectPath = os.getcwd ().replace ('/Conan','')
+        #cmake_layout (self, src_folder = projectPath, build_folder = projectPath + '/Build')
+        cmake_layout(self)
 
-    def source (self):
-        cmake_file = load (self, "CMakeLists.txt")
-        conanPackages.install (self, self.repoPath, self.repoUrl, self.packages)
+    #def source (self):
+    #    cmake_file = load (self, "CMakeLists.txt")
+    #    #conanPackages.install (self, self.repoPath, self.repoUrl, self.packages)
 
     def build (self):
         if self.settings.os == 'Linux' and self.settings.compiler == 'gcc':
