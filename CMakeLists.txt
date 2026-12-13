@@ -33,7 +33,6 @@ FOREACH (PackageName IN LISTS PACKAGE_NAMES)
     LIST (APPEND PackageTargets ${PackageName}::${PackageName})
 ENDFOREACH ()
 
-ENABLE_TESTING             ()
 FIND_PACKAGE               (GTest REQUIRED)
 
 SOURCE_GROUP               (TREE                              ${ProjectIncludePath} PREFIX "" FILES ${ProjectFilesAndFolders})
@@ -41,4 +40,4 @@ ADD_LIBRARY                (${LibraryName}                    ${ProjectFilesAndF
 TARGET_INCLUDE_DIRECTORIES (${LibraryName} PUBLIC             ${ProjectIncludePath})
 TARGET_COMPILE_FEATURES    (${LibraryName} PUBLIC cxx_std_17)
 TARGET_LINK_LIBRARIES      (${LibraryName}                    ${PackageTargets})
-INSTALL                    (TARGETS ${LibraryName})
+
